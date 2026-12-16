@@ -15,8 +15,37 @@ normal quit; see the [lifecycle validation](binja-windbg-mcp-validation.md#perso
 ## Personal setup
 
 Install a BinDiff 8 CLI compatible with your machine. The Java UI is not required.
-The companion does not download or install BinDiff. Set an absolute executable path
-in the existing private `profiles.json`, preserving its other fields and mode 0600:
+The companion does not download or install BinDiff. Validation builds the CLI from
+the BN SDK's `vendor/bindiff` submodule, Vector35/google_bindiff
+`a83d07f038463839533ee91f487fff701537a309`, against its `vendor/binexport`,
+`c29b5f7767a66ddefefde03e4530cad0cd6b8639`. Both pins are the same from SDK
+`2ddf304` (6.0.10601) to `775c3b5` (6.0.10905). Its pinned Abseil needs one change
+in `main_portable.cc`, `absl::MutexLock lock(&g_queue_mutex)`. Keep the build
+outside temporary folders; a build under `/private/tmp` was lost to cleanup. This
+built a working CLI with CMake 4.0 and Apple clang 21 on 2026-12-16:
+
+```console
+mkdir ~/bindiff-build && cd ~/bindiff-build
+git init -q src && git -C src remote add origin https://github.com/Vector35/google_bindiff.git
+git -C src fetch -q --depth 1 origin a83d07f038463839533ee91f487fff701537a309
+git -C src checkout -q FETCH_HEAD
+git init -q binexport && git -C binexport remote add origin https://github.com/Vector35/binexport.git
+git -C binexport fetch -q --depth 1 origin c29b5f7767a66ddefefde03e4530cad0cd6b8639
+git -C binexport checkout -q FETCH_HEAD
+sed -i '' 's/absl::MutexLock lock(g_queue_mutex);/absl::MutexLock lock(\&g_queue_mutex);/' \
+  src/main_portable.cc
+cmake -S src -B build -DCMAKE_BUILD_TYPE=Release \
+  -DBINDIFF_ENABLE_IDAPRO=OFF -DBINEXPORT_ENABLE_IDAPRO=OFF \
+  -DBINDIFF_BUILD_TESTING=OFF -DBINDIFF_BUILD_BENCHMARK=OFF \
+  -DBINEXPORT_BUILD_TESTING=OFF -DBINEXPORT_BUILD_BENCHMARK=OFF
+cmake --build build --target bindiff -j
+```
+
+The fetched dependencies are pinned by hash. The CLI's version string includes its
+build date, so record each build's SHA-256 rather than expecting a reproducible one.
+
+Set an absolute executable path in the existing private `profiles.json`, preserving
+its other fields and mode 0600:
 
 ```json
 {
@@ -47,6 +76,10 @@ restarted after replacing a loaded helper. No application files are modified.
 separate exporter/executable readiness and setup errors. The helper runs inside
 Personal's GUI, uses ABI 187, and opens no export dialog. An incompatible helper or
 missing BinDiff disables external comparisons while other tools remain available.
+BN 6.0.10905 still reports core ABI 187, and the helper built for 6.0.10601 loads
+there unchanged. On 6.0.10905 Personal, `similarity_status` reports the native
+backend unavailable and requiring Ultimate. BN's bundled
+`libbindiff_similarity.dylib` is that native provider, not a BinDiff CLI.
 
 ## Workflow
 

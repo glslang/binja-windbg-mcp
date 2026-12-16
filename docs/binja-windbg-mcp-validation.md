@@ -305,6 +305,48 @@ This closes generic Personal handoff acceptance. It does not establish live
 securekernel/CVE execution. The component's eight omitted rows were resolved
 separately in the exporter follow-up below.
 
+## Personal similarity on BN 6.0.10905 — 2026-12-16
+
+A BN 6.0.10905 Personal GUI ran the companion at `aa2bcca`, the head of the merged
+pull request #19. Its similarity, export and bootstrap code is identical to `main` at `0947537`;
+only its dependency pins are older. The listener first refused to start, because
+ten packages in BN's user `site-packages` were older than those pins. They were
+installed from `requirements.lock` with hashes, using BN's bundled Python and the
+same `--target` directory as BN's installer, and the superseded `dist-info` folders
+were removed.
+
+`similarity_status` reported the native backend unavailable, requiring Ultimate.
+The export helper was available with export ABI 1 and core ABI 187. The external
+executable was missing until a BinDiff 8 CLI was rebuilt as described in
+[Personal setup](similarity.md#personal-setup) (SHA-256
+`76fa94adf7e5a11e1baf7787e4adf3294ea6a46090d8643bc1a5bb5aa167a266`).
+
+The external backend then compared three real Windows 11 24H2 x64 `mqqm.dll`
+builds, 10.0.26100.8521, .8737 and .8875, for a CVE-2026-50447 patch comparison:
+
+| Pair | Matches | Score below 1.0 | Unmatched reference / target |
+|---|---|---|---|
+| 8521 → 8875 | 5,633 | 6 | 0 / 51 |
+| 8737 → 8875 | 5,633 | 6 | 0 / 51 |
+| 8521 → 8737 | 5,633 | 0 | 0 / 0 |
+
+Each run completed with full coverage, no unresolved results and no omitted
+functions, in 1.5–2.1 seconds after analysis. Every input's generation, identity and
+modified flag were unchanged, and every comparison was closed. Navigation to a
+target match at RVA `0xd37e4` with its expected generation succeeded. Full paged
+diffs were captured for the six changed matches; the one at `0xd37e4` shows an
+inserted capacity check and reallocation.
+
+The WinDbg side used windbg-mcp's guarded `read_memory`, not `pair_windbg`, on the
+ARM64 debugger guest, which cannot host this x64 build in a process. It opened the
+8875 file as an image target. A read at that match's coordinate equalled the file's
+`.text` bytes. The same read with the 8521 coordinate was refused as a PE identity
+mismatch. This exercises coordinate translation and the identity guard, not a live
+read. Names, types, comments and analysis bytes were not compared before and after,
+and no lifecycle checks ran. The Microsoft binaries and captures are not committed.
+The skill-side record is
+[windbg-mcp#575](https://github.com/glslang/windbg-mcp/pull/575).
+
 ## Securekernel ARM64 export coverage — 2026-09-11
 
 The eight omitted functions per side were four-byte `CLRBHB` entries. BN 6.0.10601
