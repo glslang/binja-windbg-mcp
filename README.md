@@ -54,7 +54,10 @@ package requirements rather than pip include/hash directives. Incompatible versi
 user-installed packages are reported before the companion requests installation. Bundled packages may
 receive updates in the shared user directory; the application bundle is never modified.
 Resolve shared-package conflicts in the Extension Manager or with the **Install python3
-module** command-palette action, then restart. A Python 3.10 package directory from version 0.1 is not reused by 3.13.
+module** command-palette action, then restart. Binary Ninja 6.0.10905's installer runs
+`pip install --upgrade --target` into the user `site-packages`, which leaves each replaced
+version's `*.dist-info` folder beside the new one, so `importlib.metadata` finds both.
+Remove the old folders. A Python 3.10 package directory from version 0.1 is not reused by 3.13.
 
 The companion autostarts at `http://127.0.0.1:8766/mcp`. The **WinDbg MCP** menu provides
 Start, Stop, Status, and Connection Information even when no binary is open. Start is
