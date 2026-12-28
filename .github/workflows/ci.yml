@@ -55,3 +55,29 @@ jobs:
           node-version: lts/*
       - name: markdownlint
         run: npx --yes markdownlint-cli2@0.23.2 README.md "docs/**/*.md" "native/**/*.md"
+
+  dependabot:
+    name: Merge Dependabot
+    # Main has no required status checks, so GitHub's own auto-merge would not wait for CI.
+    # Needing every job above does. A pull request someone else has pushed to is left alone.
+    needs: [test, lint, docs]
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.actor == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      # The approval main requires comes from GITHUB_TOKEN, so the repository must allow
+      # GitHub Actions to approve pull requests. A merge made with that token starts no
+      # further workflow run, so CI does not run again on main.
+      - name: Approve and merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.html_url }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          gh pr review "$PR" --approve
+          gh pr merge "$PR" --rebase --match-head-commit "$SHA"
