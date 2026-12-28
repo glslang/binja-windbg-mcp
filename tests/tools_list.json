@@ -11,13 +11,11 @@
             "module": {
               "maxLength": 256,
               "minLength": 1,
-              "title": "Module",
               "type": "string"
             },
             "image_name": {
               "maxLength": 256,
               "minLength": 1,
-              "title": "Image Name",
               "type": "string"
             },
             "identity": {
@@ -26,7 +24,6 @@
             "rva": {
               "maxLength": 18,
               "pattern": "^0x[0-9a-f]+$",
-              "title": "Rva",
               "type": "string"
             }
           },
@@ -44,17 +41,14 @@
           "properties": {
             "session_id": {
               "maxLength": 256,
-              "title": "Session Id",
               "type": "string"
             },
             "profile": {
               "maxLength": 256,
-              "title": "Profile",
               "type": "string"
             },
             "runtime_address": {
               "pattern": "^0x[0-9a-f]{16}$",
-              "title": "Runtime Address",
               "type": "string"
             },
             "thread": {
@@ -66,8 +60,7 @@
                   "type": "null"
                 }
               ],
-              "default": null,
-              "title": "Thread"
+              "default": null
             },
             "processor": {
               "anyOf": [
@@ -78,12 +71,10 @@
                   "type": "null"
                 }
               ],
-              "default": null,
-              "title": "Processor"
+              "default": null
             },
             "note": {
               "maxLength": 8192,
-              "title": "Note",
               "type": "string"
             }
           },
@@ -102,13 +93,11 @@
             "timestamp": {
               "maximum": 4294967295,
               "minimum": 0,
-              "title": "Timestamp",
               "type": "integer"
             },
             "size": {
               "exclusiveMinimum": 0,
               "maximum": 4294967295,
-              "title": "Size",
               "type": "integer"
             },
             "pdb": {
@@ -121,8 +110,7 @@
                   "type": "null"
                 }
               ],
-              "default": null,
-              "title": "Pdb"
+              "default": null
             }
           },
           "required": [
@@ -135,7 +123,6 @@
       },
       "properties": {
         "binary_id": {
-          "title": "Binary Id",
           "type": "string"
         },
         "coordinate": {
@@ -149,12 +136,10 @@
         "binary_id",
         "coordinate",
         "evidence"
-      ],
-      "title": "add_evidenceArguments"
+      ]
     },
     "output_schema": {
       "additionalProperties": true,
-      "title": "add_evidenceDictOutput",
       "type": "object"
     },
     "annotations": {
@@ -172,15 +157,12 @@
       "properties": {
         "size": {
           "default": 32,
-          "title": "Size",
           "type": "integer"
         }
-      },
-      "title": "compare_runtime_bytesArguments"
+      }
     },
     "output_schema": {
       "additionalProperties": true,
-      "title": "compare_runtime_bytesDictOutput",
       "type": "object"
     },
     "annotations": {
@@ -205,15 +187,12 @@
               "type": "null"
             }
           ],
-          "default": null,
-          "title": "Binary Id"
+          "default": null
         }
-      },
-      "title": "current_locationArguments"
+      }
     },
     "output_schema": {
       "additionalProperties": true,
-      "title": "current_locationDictOutput",
       "type": "object"
     },
     "annotations": {
@@ -230,18 +209,15 @@
       "type": "object",
       "properties": {
         "binary_id": {
-          "title": "Binary Id",
           "type": "string"
         }
       },
       "required": [
         "binary_id"
-      ],
-      "title": "device_securityArguments"
+      ]
     },
     "output_schema": {
       "additionalProperties": true,
-      "title": "device_securityDictOutput",
       "type": "object"
     },
     "annotations": {
@@ -258,18 +234,15 @@
       "type": "object",
       "properties": {
         "binary_id": {
-          "title": "Binary Id",
           "type": "string"
         }
       },
       "required": [
         "binary_id"
-      ],
-      "title": "driver_entryArguments"
+      ]
     },
     "output_schema": {
       "additionalProperties": true,
-      "title": "driver_entryDictOutput",
       "type": "object"
     },
     "annotations": {
@@ -286,28 +259,23 @@
       "type": "object",
       "properties": {
         "binary_id": {
-          "title": "Binary Id",
           "type": "string"
         },
         "depth": {
           "default": 2,
-          "title": "Depth",
           "type": "integer"
         },
         "function_limit": {
           "default": 128,
-          "title": "Function Limit",
           "type": "integer"
         }
       },
       "required": [
         "binary_id"
-      ],
-      "title": "driver_surfaceArguments"
+      ]
     },
     "output_schema": {
       "additionalProperties": true,
-      "title": "driver_surfaceDictOutput",
       "type": "object"
     },
     "annotations": {
@@ -324,33 +292,27 @@
       "type": "object",
       "properties": {
         "binary_id": {
-          "title": "Binary Id",
           "type": "string"
         },
         "traverse": {
           "default": false,
-          "title": "Traverse",
           "type": "boolean"
         },
         "depth": {
           "default": 2,
-          "title": "Depth",
           "type": "integer"
         },
         "function_limit": {
           "default": 128,
-          "title": "Function Limit",
           "type": "integer"
         }
       },
       "required": [
         "binary_id"
-      ],
-      "title": "ioctl_mapArguments"
+      ]
     },
     "output_schema": {
       "additionalProperties": true,
-      "title": "ioctl_mapDictOutput",
       "type": "object"
     },
     "annotations": {
@@ -365,12 +327,10 @@
     "description": "List open PE views and process-lifetime binary IDs.",
     "input_schema": {
       "type": "object",
-      "properties": {},
-      "title": "list_binariesArguments"
+      "properties": {}
     },
     "output_schema": {
       "additionalProperties": true,
-      "title": "list_binariesDictOutput",
       "type": "object"
     },
     "annotations": {
@@ -392,13 +352,11 @@
             "module": {
               "maxLength": 256,
               "minLength": 1,
-              "title": "Module",
               "type": "string"
             },
             "image_name": {
               "maxLength": 256,
               "minLength": 1,
-              "title": "Image Name",
               "type": "string"
             },
             "identity": {
@@ -407,7 +365,6 @@
             "rva": {
               "maxLength": 18,
               "pattern": "^0x[0-9a-f]+$",
-              "title": "Rva",
               "type": "string"
             }
           },
@@ -426,13 +383,11 @@
             "timestamp": {
               "maximum": 4294967295,
               "minimum": 0,
-              "title": "Timestamp",
               "type": "integer"
             },
             "size": {
               "exclusiveMinimum": 0,
               "maximum": 4294967295,
-              "title": "Size",
               "type": "integer"
             },
             "pdb": {
@@ -445,8 +400,7 @@
                   "type": "null"
                 }
               ],
-              "default": null,
-              "title": "Pdb"
+              "default": null
             }
           },
           "required": [
@@ -459,7 +413,6 @@
       },
       "properties": {
         "binary_id": {
-          "title": "Binary Id",
           "type": "string"
         },
         "coordinate": {
@@ -487,19 +440,16 @@
               "type": "null"
             }
           ],
-          "default": null,
-          "title": "Expected Generation"
+          "default": null
         }
       },
       "required": [
         "binary_id",
         "coordinate"
-      ],
-      "title": "navigateArguments"
+      ]
     },
     "output_schema": {
       "additionalProperties": true,
-      "title": "navigateDictOutput",
       "type": "object"
     },
     "annotations": {
@@ -516,20 +466,16 @@
       "type": "object",
       "properties": {
         "profile": {
-          "title": "Profile",
           "type": "string"
         },
         "session_id": {
-          "title": "Session Id",
           "type": "string"
         },
         "binary_id": {
-          "title": "Binary Id",
           "type": "string"
         },
         "poll_interval_ms": {
           "default": 500,
-          "title": "Poll Interval Ms",
           "type": "integer"
         }
       },
@@ -537,12 +483,10 @@
         "profile",
         "session_id",
         "binary_id"
-      ],
-      "title": "pair_windbgArguments"
+      ]
     },
     "output_schema": {
       "additionalProperties": true,
-      "title": "pair_windbgDictOutput",
       "type": "object"
     },
     "annotations": {
@@ -557,12 +501,10 @@
     "description": "Explicitly resume to the paired cursor using an identity-guarded debugger operation.",
     "input_schema": {
       "type": "object",
-      "properties": {},
-      "title": "run_to_hereArguments"
+      "properties": {}
     },
     "output_schema": {
       "additionalProperties": true,
-      "title": "run_to_hereDictOutput",
       "type": "object"
     },
     "annotations": {
@@ -577,12 +519,10 @@
     "description": "Explicitly install one identity-guarded breakpoint at the paired view's cursor.",
     "input_schema": {
       "type": "object",
-      "properties": {},
-      "title": "set_breakpoint_hereArguments"
+      "properties": {}
     },
     "output_schema": {
       "additionalProperties": true,
-      "title": "set_breakpoint_hereDictOutput",
       "type": "object"
     },
     "annotations": {
@@ -599,18 +539,15 @@
       "type": "object",
       "properties": {
         "comparison_id": {
-          "title": "Comparison Id",
           "type": "string"
         }
       },
       "required": [
         "comparison_id"
-      ],
-      "title": "similarity_cancelArguments"
+      ]
     },
     "output_schema": {
       "additionalProperties": true,
-      "title": "similarity_cancelDictOutput",
       "type": "object"
     },
     "annotations": {
@@ -627,18 +564,15 @@
       "type": "object",
       "properties": {
         "comparison_id": {
-          "title": "Comparison Id",
           "type": "string"
         }
       },
       "required": [
         "comparison_id"
-      ],
-      "title": "similarity_closeArguments"
+      ]
     },
     "output_schema": {
       "additionalProperties": true,
-      "title": "similarity_closeDictOutput",
       "type": "object"
     },
     "annotations": {
@@ -655,33 +589,27 @@
       "type": "object",
       "properties": {
         "comparison_id": {
-          "title": "Comparison Id",
           "type": "string"
         },
         "result_id": {
-          "title": "Result Id",
           "type": "string"
         },
         "offset": {
           "default": 0,
-          "title": "Offset",
           "type": "integer"
         },
         "limit": {
           "default": 100,
-          "title": "Limit",
           "type": "integer"
         }
       },
       "required": [
         "comparison_id",
         "result_id"
-      ],
-      "title": "similarity_diffArguments"
+      ]
     },
     "output_schema": {
       "additionalProperties": true,
-      "title": "similarity_diffDictOutput",
       "type": "object"
     },
     "annotations": {
@@ -698,7 +626,6 @@
       "type": "object",
       "properties": {
         "comparison_id": {
-          "title": "Comparison Id",
           "type": "string"
         },
         "side": {
@@ -707,7 +634,6 @@
             "reference",
             "target"
           ],
-          "title": "Side",
           "type": "string"
         },
         "kind": {
@@ -716,7 +642,6 @@
             "matches",
             "unmatched"
           ],
-          "title": "Kind",
           "type": "string"
         },
         "provider": {
@@ -732,38 +657,31 @@
               "type": "null"
             }
           ],
-          "default": null,
-          "title": "Provider"
+          "default": null
         },
         "min_similarity": {
           "default": 0,
-          "title": "Min Similarity",
           "type": "integer"
         },
         "min_confidence": {
           "default": 0,
-          "title": "Min Confidence",
           "type": "integer"
         },
         "offset": {
           "default": 0,
-          "title": "Offset",
           "type": "integer"
         },
         "limit": {
           "default": 100,
-          "title": "Limit",
           "type": "integer"
         }
       },
       "required": [
         "comparison_id"
-      ],
-      "title": "similarity_resultsArguments"
+      ]
     },
     "output_schema": {
       "additionalProperties": true,
-      "title": "similarity_resultsDictOutput",
       "type": "object"
     },
     "annotations": {
@@ -780,11 +698,9 @@
       "type": "object",
       "properties": {
         "reference_binary_id": {
-          "title": "Reference Binary Id",
           "type": "string"
         },
         "target_binary_id": {
-          "title": "Target Binary Id",
           "type": "string"
         },
         "providers": {
@@ -803,12 +719,10 @@
               "type": "null"
             }
           ],
-          "default": null,
-          "title": "Providers"
+          "default": null
         },
         "timeout_ms": {
           "default": 120000,
-          "title": "Timeout Ms",
           "type": "integer"
         },
         "backend": {
@@ -818,19 +732,16 @@
             "native",
             "external"
           ],
-          "title": "Backend",
           "type": "string"
         }
       },
       "required": [
         "reference_binary_id",
         "target_binary_id"
-      ],
-      "title": "similarity_startArguments"
+      ]
     },
     "output_schema": {
       "additionalProperties": true,
-      "title": "similarity_startDictOutput",
       "type": "object"
     },
     "annotations": {
@@ -855,15 +766,12 @@
               "type": "null"
             }
           ],
-          "default": null,
-          "title": "Comparison Id"
+          "default": null
         }
-      },
-      "title": "similarity_statusArguments"
+      }
     },
     "output_schema": {
       "additionalProperties": true,
-      "title": "similarity_statusDictOutput",
       "type": "object"
     },
     "annotations": {
@@ -880,18 +788,15 @@
       "type": "object",
       "properties": {
         "binary_id": {
-          "title": "Binary Id",
           "type": "string"
         }
       },
       "required": [
         "binary_id"
-      ],
-      "title": "sink_importsArguments"
+      ]
     },
     "output_schema": {
       "additionalProperties": true,
-      "title": "sink_importsDictOutput",
       "type": "object"
     },
     "annotations": {
@@ -906,12 +811,10 @@
     "description": "Close local pairing work without ending the debugger session or removing breakpoints.",
     "input_schema": {
       "type": "object",
-      "properties": {},
-      "title": "unpair_windbgArguments"
+      "properties": {}
     },
     "output_schema": {
       "additionalProperties": true,
-      "title": "unpair_windbgDictOutput",
       "type": "object"
     },
     "annotations": {
@@ -928,23 +831,19 @@
       "type": "object",
       "properties": {
         "binary_id": {
-          "title": "Binary Id",
           "type": "string"
         },
         "timeout_ms": {
           "default": 30000,
-          "title": "Timeout Ms",
           "type": "integer"
         }
       },
       "required": [
         "binary_id"
-      ],
-      "title": "wait_for_analysisArguments"
+      ]
     },
     "output_schema": {
       "additionalProperties": true,
-      "title": "wait_for_analysisDictOutput",
       "type": "object"
     },
     "annotations": {
@@ -959,12 +858,10 @@
     "description": "Get pairing and focused-action availability.",
     "input_schema": {
       "type": "object",
-      "properties": {},
-      "title": "windbg_pair_statusArguments"
+      "properties": {}
     },
     "output_schema": {
       "additionalProperties": true,
-      "title": "windbg_pair_statusDictOutput",
       "type": "object"
     },
     "annotations": {
